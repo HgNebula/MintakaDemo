@@ -1,0 +1,286 @@
+@import 'tailwindcss';
+
+/* Tema CLARO "ladrillo" (predeterminado): misma identidad "Ruby Charcoal Twilight".
+   El tema OSCURO se activa con <html data-tema="oscuro">. Las utilidades de Tailwind (bg-fondo, text-suave…)
+   leen estas variables, así que cambiar de tema no toca ningún componente. */
+:root {
+  --c-fondo: #faf8f8;
+  --c-tarjeta: #ffffff;
+  --c-lateral: #ffffff;
+  --c-elevado: #f3efef;
+  --c-borde: #e5dfdf;
+  --c-primario: #d91b24;
+  --c-primario-suave: #b3151c;
+  --c-secundario: #761f21;
+  --c-texto: #2a2222;
+  --c-suave: #6b5f5f;
+  --c-error: #dc2626;
+  --c-ok: #16a34a;
+  --c-aviso: #d97706;
+  --c-codigo: #a8161d;
+  --c-sombra: rgba(42, 34, 34, 0.12);
+  --c-overlay: rgba(42, 34, 34, 0.45);
+}
+
+:root[data-tema='oscuro'] {
+  --c-fondo: #070708;
+  --c-tarjeta: #101112;
+  --c-lateral: #0d0e0f;
+  --c-elevado: #17181a;
+  --c-borde: #232426;
+  --c-primario: #e8444c;
+  --c-primario-suave: #f0646b;
+  --c-secundario: #f0a3a6;
+  --c-texto: #e5e2e3;
+  --c-suave: #9a9da3;
+  --c-error: #ff7875;
+  --c-ok: #17c964;
+  --c-aviso: #f5a524;
+  --c-codigo: #f08a90;
+  --c-sombra: rgba(0, 0, 0, 0.6);
+  --c-overlay: rgba(0, 0, 0, 0.6);
+}
+
+@theme inline {
+  --color-fondo: var(--c-fondo);
+  --color-tarjeta: var(--c-tarjeta);
+  --color-lateral: var(--c-lateral);
+  --color-elevado: var(--c-elevado);
+  --color-borde: var(--c-borde);
+  --color-primario: var(--c-primario);
+  --color-primario-suave: var(--c-primario-suave);
+  --color-secundario: var(--c-secundario);
+  --color-texto: var(--c-texto);
+  --color-suave: var(--c-suave);
+  --color-error: var(--c-error);
+  --color-ok: var(--c-ok);
+  --color-aviso: var(--c-aviso);
+  --color-codigo: var(--c-codigo);
+  --color-overlay: var(--c-overlay);
+  --shadow-panel: 0 12px 40px var(--c-sombra);
+}
+
+@theme {
+  --font-display: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: light;
+}
+
+:root[data-tema='oscuro'] body {
+  color-scheme: dark;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-borde) transparent;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-borde bg-tarjeta px-3 py-1.5 text-sm font-medium text-texto transition-colors hover:bg-elevado disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primario {
+    @apply border-transparent bg-primario text-white hover:bg-primario-suave hover:text-white;
+  }
+  .btn-peligro {
+    @apply text-error hover:bg-error/10;
+  }
+  .btn-icono {
+    @apply inline-flex h-8 w-8 items-center justify-center rounded-lg text-suave transition-colors hover:bg-elevado hover:text-texto;
+  }
+  .input {
+    @apply w-full rounded-lg border border-borde bg-tarjeta px-3 py-1.5 text-sm text-texto outline-none transition-colors placeholder:text-suave/60 focus:border-primario;
+  }
+  .etiqueta {
+    @apply mb-1 block text-xs font-medium uppercase tracking-wide text-suave;
+  }
+  .tarjeta {
+    @apply rounded-xl border border-borde bg-tarjeta shadow-[0_1px_3px_var(--c-sombra)];
+  }
+}
+
+/* ---- Editor enriquecido (Tiptap) ---- */
+.editor-rico .ProseMirror {
+  min-height: var(--minimo, 320px);
+  outline: none;
+  line-height: 1.65;
+}
+.editor-rico .ProseMirror > * + * {
+  margin-top: 0.6em;
+}
+.editor-rico .ProseMirror h1 {
+  font: 800 1.6rem/1.2 var(--font-display);
+}
+.editor-rico .ProseMirror h2 {
+  font: 700 1.3rem/1.25 var(--font-display);
+}
+.editor-rico .ProseMirror h3 {
+  font: 700 1.1rem/1.3 var(--font-display);
+}
+.editor-rico .ProseMirror ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.editor-rico .ProseMirror ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.editor-rico .ProseMirror blockquote {
+  border-left: 3px solid var(--color-primario);
+  padding-left: 0.9em;
+  color: var(--color-suave);
+}
+.editor-rico .ProseMirror code {
+  font-family: var(--font-mono);
+  background: var(--color-elevado);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+.editor-rico .ProseMirror pre {
+  font-family: var(--font-mono);
+  background: var(--color-elevado);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 0.8em 1em;
+  overflow-x: auto;
+  font-size: 0.85em;
+}
+.editor-rico .ProseMirror pre code {
+  background: none;
+  padding: 0;
+}
+.editor-rico .ProseMirror a {
+  color: var(--color-primario);
+  text-decoration: underline;
+}
+.editor-rico .ProseMirror img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+}
+.editor-rico .ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  overflow: hidden;
+}
+.editor-rico .ProseMirror th,
+.editor-rico .ProseMirror td {
+  border: 1px solid var(--color-borde);
+  padding: 6px 10px;
+  vertical-align: top;
+  position: relative;
+}
+.editor-rico .ProseMirror th {
+  background: var(--color-elevado);
+  font-weight: 600;
+  text-align: left;
+}
+.editor-rico .ProseMirror .selectedCell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(217, 27, 36, 0.14);
+  pointer-events: none;
+}
+.editor-rico .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--color-suave);
+  opacity: 0.6;
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* ---- Bloques estilo Notion ---- */
+.editor-rico .ProseMirror div[data-callout] {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z'/%3E%3C/svg%3E");
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  background: color-mix(in srgb, var(--color-primario) 7%, var(--color-tarjeta));
+  border: 1px solid color-mix(in srgb, var(--color-primario) 18%, var(--color-borde));
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+/* Los documentos antiguos guardaban un emoji en data-icono: cualquier valor desconocido usa el icono "info". */
+.editor-rico .ProseMirror div[data-callout][data-icono='idea'] {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6A4.997 4.997 0 0 1 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z'/%3E%3C/svg%3E");
+}
+.editor-rico .ProseMirror div[data-callout][data-icono='aviso'] {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5.99L19.53 19H4.47L12 5.99M12 2L1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z'/%3E%3C/svg%3E");
+}
+.editor-rico .ProseMirror div[data-callout][data-icono='reunion'] {
+  --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M17 10H7v2h10v-2zm2-7h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14v11zm-5-5H7v2h7v-2z'/%3E%3C/svg%3E");
+}
+.editor-rico .ProseMirror div[data-callout]::before {
+  content: '';
+  grid-row: 1 / span 99;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin-top: 0.1rem;
+  background: var(--color-primario);
+  -webkit-mask: var(--ic) center / contain no-repeat;
+  mask: var(--ic) center / contain no-repeat;
+}
+.editor-rico .ProseMirror div[data-callout] > * {
+  grid-column: 2;
+  min-width: 0;
+  margin: 0;
+}
+.editor-rico .ProseMirror div[data-callout] > * + * {
+  margin-top: 0.4em;
+}
+.editor-rico .ProseMirror ul[data-type='taskList'] {
+  list-style: none;
+  padding-left: 0;
+}
+.editor-rico .ProseMirror ul[data-type='taskList'] > li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.editor-rico .ProseMirror ul[data-type='taskList'] > li > label {
+  margin-top: 0.3rem;
+  user-select: none;
+}
+.editor-rico .ProseMirror ul[data-type='taskList'] > li > label input {
+  accent-color: var(--color-primario);
+  width: 1rem;
+  height: 1rem;
+}
+.editor-rico .ProseMirror ul[data-type='taskList'] > li > div {
+  flex: 1;
+}
+.editor-rico .ProseMirror ul[data-type='taskList'] > li[data-checked='true'] > div {
+  color: var(--color-suave);
+  text-decoration: line-through;
+}
+.editor-rico .ProseMirror hr {
+  border: 0;
+  border-top: 1px solid var(--color-borde);
+  margin: 1.2em 0;
+}
+
+/* Edge/Windows dibuja su propio ojo en los campos de contraseña: se oculta para que solo salga el de la aplicación. */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}

@@ -1,0 +1,19 @@
+# Equivalente de web.config para servidores Apache. Va en la raíz de la carpeta publicada.
+RewriteEngine On
+
+# Código fuente, pruebas, almacenamiento local y configuración: nunca se sirven por la web
+RewriteRule ^api/(src|storage|tests)(/|$) - [R=404,L]
+RewriteRule ^api/(config[^/]*|\.user\.ini)$ - [R=404,L]
+
+# Apache puede no entregar "Authorization" a PHP
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# /api/* → la API
+RewriteRule ^api/index\.php$ - [L]
+RewriteRule ^api(/.*)?$ api/index.php [L,QSA]
+
+# El resto → la aplicación React
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]

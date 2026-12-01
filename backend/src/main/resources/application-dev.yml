@@ -1,0 +1,9 @@
+spring:
+  flyway:
+    locations: classpath:db/migration,classpath:db/dev
+    # La semilla de desarrollo es V100: las migraciones nuevas (V3, V4…) deben poder aplicarse después de ella.
+    out-of-order: true
+
+app:
+  auth:
+    dev-login: true

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MintakaRQ">
+  <!-- Marca de MintakaRQ: estrella roja de 4 puntas con destello azul-blanco (el color real de la estrella Mintaka)
+       sobre azul noche. Recreada en vectores a partir del logo original (ver /frontend/branding). -->
+  <defs>
+    <radialGradient id="destello" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#E3ECFF" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#9DB4F0" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#9DB4F0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#0E111B"/>
+  <circle cx="32" cy="32" r="21" fill="url(#destello)"/>
+  <path fill="#D91B24" d="M32 9 36.6 27.4 55 32 36.6 36.6 32 55 27.4 36.6 9 32 27.4 27.4Z"/>
+</svg>

@@ -1,0 +1,25 @@
+# Backend
+backend/target/
+backend/storage/
+*.log
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Entorno / secretos
+.env
+.env.*
+application-local.yml
+
+# IDE / SO
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# API PHP (php/): claves, paquete de despliegue y archivos locales
+php/api/config.local.php
+php/api/storage/
+php/salida/
+php/storage/

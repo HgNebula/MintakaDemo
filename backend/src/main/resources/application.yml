@@ -1,0 +1,54 @@
+spring:
+  application:
+    name: gestor-rq
+  profiles:
+    default: dev
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/gestor_rq?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # el esquema lo manda Flyway, Hibernate solo valida
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 8MB
+      max-request-size: 10MB
+
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+app:
+  jwt:
+    # Vacío = se genera uno aleatorio al arrancar (los tokens mueren al reiniciar). En prod: definir JWT_SECRET (>= 32 chars).
+    secret: ${JWT_SECRET:}
+    ttl-minutes: 480
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  auth:
+    # Si un usuario del tenant entra por Microsoft y no existe, se crea con este rol.
+    auto-provision: true
+    rol-por-defecto: ANALISTA
+    # Login sin Microsoft (solo perfil dev): POST /api/auth/dev-login
+    dev-login: false
+    # Correos (separados por coma) que serán ADMIN al entrar por Microsoft la primera vez, ej. ADMIN_EMAILS=ana@empresa.com
+    admins-iniciales: ${ADMIN_EMAILS:}
+  azure:
+    tenant-id: ${AZURE_TENANT_ID:}
+    client-id: ${AZURE_CLIENT_ID:}
+  storage:
+    tipo: ${STORAGE_TIPO:local}            # local | azure-blob
+    local-root: ${STORAGE_ROOT:./storage}
+    max-bytes: 8388608                     # 8 MB por archivo
+    azure-connection-string: ${AZURE_STORAGE_CONNECTION_STRING:}
+    azure-contenedor: ${AZURE_STORAGE_CONTAINER:gestion-rq}

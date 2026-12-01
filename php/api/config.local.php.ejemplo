@@ -1,0 +1,47 @@
+<?php
+/**
+ * Configuración de la API PHP. Copia este archivo como "config.local.php" (en esta misma carpeta) y completa los valores.
+ * config.local.php contiene claves: NO se sube al repositorio ni se comparte. Las mismas claves también se pueden
+ * definir como variables de entorno (la variable de entorno solo se usa si el archivo no define la clave).
+ */
+return [
+    // --- Base de datos MySQL (Azure) ---
+    'DB_HOST' => 'localhost',
+    'DB_NAME' => 'gestor_rq',
+    'DB_USER' => '',
+    'DB_PASSWORD' => '',
+    'DB_SSL' => 'true',                      // Azure MySQL cifra la conexión
+
+    // --- Sesiones: texto largo y secreto (mínimo 32 caracteres). Si cambia, todas las sesiones se cierran. ---
+    'JWT_SECRET' => '',
+
+    // --- Quién es administrador la primera vez (correos separados por coma) ---
+    'ADMIN_EMAILS' => '',
+
+    // --- Acceso ---
+    // Microsoft 365 (cuando exista el registro de la aplicación en Entra ID). Si se definen, el acceso piloto se apaga solo.
+    'AZURE_TENANT_ID' => '',
+    'AZURE_CLIENT_ID' => '',
+    // Acceso piloto: correo + código compartido (mínimo 8 caracteres). Déjalo vacío para desactivarlo.
+    'ACCESO_PILOTO_CLAVE' => '',
+    'AUTO_PROVISION' => 'true',              // alta automática de quien entre (rol ANALISTA); 'false' = solo usuarios ya creados
+    'DEV_LOGIN' => 'false',                  // NUNCA 'true' en un servidor público: deja entrar a cualquiera como administrador
+
+    // --- Archivos: fondos, portadas, imágenes de los documentos, fotos de perfil y adjuntos (máx. 8 MB por archivo) ---
+    // Por defecto se guardan en una carpeta del servidor, SIN Azure. En el App Service de Linux la carpeta /home es persistente:
+    // usa una ruta FUERA de la carpeta de la aplicación para que subir una versión nueva por WinSCP no borre los archivos.
+    'STORAGE_TIPO' => 'local',               // local | azure-blob
+    'STORAGE_ROOT' => '/home/mintaka-archivos',
+    // Solo si algún día se vuelve a Azure Blob (STORAGE_TIPO = 'azure-blob'):
+    'AZURE_STORAGE_CONNECTION_STRING' => '',
+    'AZURE_STORAGE_CONTAINER' => 'gestion-rq',
+
+    // Presencia: avatares de quién está conectado y cursores en el Kanban. 'false' lo apaga si el servidor se resintiera.
+    'PRESENCIA' => 'true',
+
+    // Login con correo y contraseña (junto al botón de Microsoft). Contraseña personal asignada en Administración (requiere V9);
+    // si la cuenta no tiene, vale el código compartido ACCESO_PILOTO_CLAVE. 'false' deja solo Microsoft.
+    'LOGIN_TRADICIONAL' => 'true',
+
+    'TIMEZONE' => 'America/Guayaquil',
+];

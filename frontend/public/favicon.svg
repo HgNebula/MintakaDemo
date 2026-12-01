@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MintakaRQ">
+  <!-- Versión para icono de pestaña (16 px): sin destello y con la estrella más grande para que se lea. -->
+  <rect width="64" height="64" rx="15" fill="#0E111B"/>
+  <path fill="#D91B24" d="M32 5 37.6 26.4 59 32 37.6 37.6 32 59 26.4 37.6 5 32 26.4 26.4Z"/>
+</svg>
