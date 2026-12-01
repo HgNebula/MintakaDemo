@@ -2,7 +2,7 @@
 
 Plataforma web para gestionar **requerimientos (RQs)** de un equipo de desarrollo: grilla estilo Smartsheet, flujo de estados estricto estilo ClickUp, editor de documentos estilo Notion y tablero Kanban estilo Trello. Hecha con **React + TypeScript** en el frontend y dos implementaciones equivalentes de la API: **Spring Boot (Java 17)** y **PHP 7.4+**.
 
-> Proyecto personal de práctica. Los datos, correos y usuarios de los ejemplos son inventados.
+> Versión de demostración: los datos, correos y usuarios de los ejemplos son inventados.
 
 ![Tabla de requerimientos](docs/img/tabla.png)
 
