@@ -81,7 +81,7 @@ check('modo ?_r= solo acepta rutas /api/…', req('admin', 'GET', '/api/index.ph
 if (!empty(req(null, 'GET', '/api/auth/config')[1]['piloto'])) {
     $clavePiloto = getenv('ACCESO_PILOTO_CLAVE') ?: 'codigo-de-prueba-123';
     check('piloto: código incorrecto → 401', req(null, 'POST', '/api/auth/piloto', ['correo' => 'juan.perez@empresa.com', 'clave' => 'mala'])[0] === 401);
-    check('piloto: usuario con símbolos no permitidos → 400', req(null, 'POST', '/api/auth/piloto', ['correo' => 'no<es>usuario', 'clave' => $clavePiloto])[0] === 400);
+    check('piloto: usuario demasiado corto → 400', req(null, 'POST', '/api/auth/piloto', ['correo' => 'ab', 'clave' => $clavePiloto])[0] === 400);
     $r = req(null, 'POST', '/api/auth/piloto', ['correo' => 'Juan.Perez@Empresa.com', 'clave' => $clavePiloto]);
     check('piloto: usuario nuevo se crea como ANALISTA con nombre legible', $r[0] === 200 && $r[1]['usuario']['correo'] === 'juan.perez@empresa.com'
         && $r[1]['usuario']['nombre'] === 'Juan Perez' && $r[1]['usuario']['roles'] === ['ANALISTA'], esc($r[1]));
@@ -629,7 +629,7 @@ check('crear usuario con nombre de usuario (sin @) y contraseña inicial', $r[0]
 $idCp = $r[1]['id'] ?? 0;
 check('entra con su usuario y la contraseña dada', ($x = entrarCon('cperez', 'Clave-2026'))[0] === 200 && $x[1]['usuario']['nombre'] === 'Carlos Pérez', esc($x[1]));
 check('el usuario no distingue mayúsculas', entrarCon('CPerez', 'Clave-2026')[0] === 200);
-check('usuario con símbolos no permitidos al crear → 400', req('admin', 'POST', '/api/usuarios', ['correo' => 'con<simbolo>', 'nombre' => 'X', 'roles' => ['ANALISTA']])[0] === 400);
+check('usuario demasiado corto al crear → 400', req('admin', 'POST', '/api/usuarios', ['correo' => 'ab', 'nombre' => 'X', 'roles' => ['ANALISTA']])[0] === 400);
 $r = req('admin', 'POST', '/api/usuarios', ['correo' => '  Pedro   Con Espacio ', 'nombre' => 'Pedro Con Espacio', 'roles' => ['ANALISTA'], 'clave' => 'Espacios-2026']);
 check('usuario CON ESPACIOS («Pedro Con Espacio»): se guarda normalizado', $r[0] === 201 && $r[1]['correo'] === 'pedro con espacio', esc($r[1]));
 check('entra escribiendo el usuario con espacios y mayúsculas distintas', entrarCon('PEDRO CON   espacio', 'Espacios-2026')[0] === 200);
