@@ -9,6 +9,15 @@ class Db
     {
         if (self::$pdo !== null) return self::$pdo;
 
+        if (self::esSqlite()) {
+            // Demo en vivo (PHP en WebAssembly dentro del navegador): la misma API sobre un archivo SQLite. Ver DialectoSqlite.
+            self::$pdo = DialectoSqlite::conectar(Config::get('DB_PATH', __DIR__ . '/../../datos/gestor_rq.sqlite'), [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            ]);
+            return self::$pdo;
+        }
+
         $host = Config::get('DB_HOST', 'localhost');
         $puerto = Config::get('DB_PORT', '3306');
         $base = Config::get('DB_NAME', 'gestor_rq');
@@ -29,20 +38,39 @@ class Db
         return self::$pdo;
     }
 
+    /** true si DB_DRIVER=sqlite (la demo en el navegador); por defecto, MySQL. */
+    public static function esSqlite()
+    {
+        return strtolower((string) Config::get('DB_DRIVER', 'mysql')) === 'sqlite';
+    }
+
+    /** Prepara y ejecuta. Con SQLite, traduce antes la consulta y adapta parámetros y errores. */
+    private static function correr($sql, array $params)
+    {
+        if (!self::esSqlite()) {
+            $st = self::pdo()->prepare($sql);
+            $st->execute($params);
+            return $st;
+        }
+        try {
+            $st = self::pdo()->prepare(DialectoSqlite::traducir($sql));
+            $st->execute(DialectoSqlite::parametros($params));
+            return $st;
+        } catch (PDOException $e) {
+            throw DialectoSqlite::adaptarError($e);
+        }
+    }
+
     /** @return array[] filas */
     public static function todas($sql, array $params = [])
     {
-        $st = self::pdo()->prepare($sql);
-        $st->execute($params);
-        return $st->fetchAll();
+        return self::correr($sql, $params)->fetchAll();
     }
 
     /** @return array|null primera fila */
     public static function una($sql, array $params = [])
     {
-        $st = self::pdo()->prepare($sql);
-        $st->execute($params);
-        $fila = $st->fetch();
+        $fila = self::correr($sql, $params)->fetch();
         return $fila === false ? null : $fila;
     }
 
@@ -56,9 +84,7 @@ class Db
     /** @return int filas afectadas */
     public static function ejecutar($sql, array $params = [])
     {
-        $st = self::pdo()->prepare($sql);
-        $st->execute($params);
-        return $st->rowCount();
+        return self::correr($sql, $params)->rowCount();
     }
 
     /** @return int id autogenerado */

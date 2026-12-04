@@ -30,7 +30,8 @@ class AuthApi
             'piloto' => self::loginTradicionalActivo(),
             'tenantId' => $ms ? (string) Config::get('AZURE_TENANT_ID') : null,
             'clientId' => $ms ? (string) Config::get('AZURE_CLIENT_ID') : null,
-            'correosDev' => $dev ? ['admin@dev.local', 'analista@dev.local', 'dev@dev.local', 'qa@dev.local'] : [],
+            // DEV_CORREOS (opcional, separados por coma) cambia los botones de acceso rápido; lo usa la demo en vivo.
+            'correosDev' => $dev ? (Config::lista('DEV_CORREOS') ?: ['admin@dev.local', 'analista@dev.local', 'dev@dev.local', 'qa@dev.local']) : [],
         ]);
     }
 

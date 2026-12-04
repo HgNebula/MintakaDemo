@@ -41,6 +41,19 @@ Plataforma web para gestionar **requerimientos (RQs)** de un equipo de desarroll
 - **`php/`**: la misma API en PHP 7.4+, pensada para alojamientos compartidos donde no se puede ejecutar Java. Comparten base de datos y adjuntos.
 - **`frontend/`**: React + Vite + TypeScript, sirve para cualquiera de los dos.
 
+## Demo en vivo (la API PHP corriendo en tu navegador)
+
+**https://hgnebula.github.io/demos/mintakarq/index.html**
+
+- No hay servidor: la API de `php/` corre **sin cambios** dentro del navegador, con PHP 8.3 compilado a WebAssembly ([php-wasm](https://github.com/WordPress/wordpress-playground), el motor de WordPress Playground).
+- La base es **SQLite** en lugar de MySQL (`DB_DRIVER=sqlite`):
+  - [`php/api/src/DialectoSqlite.php`](php/api/src/DialectoSqlite.php) traduce al vuelo lo propio de MySQL.
+  - [`php/demo/esquema-sqlite.sql`](php/demo/esquema-sqlite.sql) es el esquema.
+  - Con esta combinación, `escenario.php` pasa sus 529 comprobaciones.
+- El frontend usa un service worker que entrega las llamadas a `/api` a un Web Worker con PHP. Los datos se guardan en IndexedDB y nunca salen del navegador. Código en [`frontend/src/demo/`](frontend/src/demo/).
+- Al entrar, **ORI** (una mascota guía) ofrece un tutorial paso a paso y luego responde preguntas frecuentes. El guion está en [`frontend/src/demo/ori-mintaka.ts`](frontend/src/demo/ori-mintaka.ts); la mascota viene del proyecto ori-guia, copiada en `frontend/src/demo/ori/`.
+- Compilar: `cd frontend && npm run build:demo` (sale en `dist-demo/`; el build normal no incluye nada de esto).
+
 ## Requisitos
 
 - Java 17 y Maven 3.9+ (backend Java), o PHP 7.4+ con `pdo_mysql` (backend PHP)
@@ -107,6 +120,7 @@ php php/tests/escenario.php                    # recorrido completo de la API PH
 backend/    API Spring Boot (controladores, servicios, JPA, migraciones Flyway)
 php/api/    API en PHP (router, servicios, validación del token de Microsoft)
 php/tests/  pruebas de la API PHP y recorrido de navegador
-frontend/   React + Vite + TypeScript
+php/demo/   esquema SQLite para la demo en vivo (PHP en WebAssembly)
+frontend/   React + Vite + TypeScript (src/demo/: demo en vivo con php-wasm)
 docs/img/   capturas del README
 ```
